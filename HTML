@@ -1,0 +1,30 @@
+<!DOCTYPE html> <html> <head> <title>Student Result
+Display</title> </head> <body> <h2>Student Result Display</h2>
+<button onclick="loadXML()">Load Results</button> <div
+id="result"></div> <script src="script.js"></script> </body>
+</html>
+5.3 JAVASCRIPT LOGIC
+The JavaScript file script.js contains the logic to load and parse the
+XML file and
+update the HTML table dynamically.
+function loadXML() { fetch("students.xml") .then(response =>
+response.text()) .then(data => { const parser = new
+DOMParser(); const xml = parser.parseFromString(data,
+"application/xml"); displayData(xml); }); } function
+displayData(xml) { const students =
+xml.getElementsByTagName("student"); let output = "<table
+border='1' cellpadding='5'>" +
+"<tr><th>ID</th><th>Name</th><th>Course</th>" +
+"<th>Math</th><th>Science</th><th>English</th></tr>"; for (let
+i = 0; i < students.length; i++) { let s = students[i]; output
++= "<tr>" + "<td>" +
+s.getElementsByTagName("id")[0].textContent + "</td>" + "<td>"
++ s.getElementsByTagName("name")[0].textContent + "</td>" +
+"<td>" + s.getElementsByTagName("course")[0].textContent +
+"</td>" + "<td>" +
+s.getElementsByTagName("math")[0].textContent + "</td>" +
+"<td>" + s.getElementsByTagName("science")[0].textContent +
+"</td>" + "<td>" +
+s.getElementsByTagName("english")[0].textContent + "</td>" +
+"</tr>"; } output += "</table>";
+document.getElementById("result").innerHTML = output; }
